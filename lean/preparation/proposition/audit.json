@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequality 1 ≤ n admits n = 1 and excludes zero. The field carrier is a Lean Type, which includes the rational counterexample.",
+      "clause": "field-and-positive-index",
+      "conclusion": "The cardinality bound is required for every admissible field and index, and for every finite subset satisfying the later size condition.",
+      "definitions": "A Lean field instance supplies the field structure, and positive integers are represented by natural numbers satisfying 1 ≤ n.",
+      "dependencies": "Mathlib provides Field and the standard natural-number order. Decidable equality supplies the finite-set representation and is available classically.",
+      "hypotheses": "The binder for n is guarded by 1 ≤ n. The characteristic and finite-set hypotheses follow under the same field and index parameters.",
+      "nonvacuity": "The rationals supply a field with decidable equality, and the upstream witness uses n = 2, which satisfies positivity.",
+      "quantifiers": "The conjecture universally quantifies over a field and a positive integer. Interchanging these two universal parameters preserves the statement.",
+      "scope_and_credit": "These quantifiers come from the opening line of Sun’s Conjecture 4.9. The complete claim is later refuted by the pinned TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero test treats characteristic zero as infinity. Every positive prime characteristic is cast as a finite extended natural.",
+      "clause": "characteristic-convention",
+      "conclusion": "Taking the minimum with top yields the numerical bound in characteristic zero. In positive characteristic the minimum uses the prime characteristic.",
+      "definitions": "The zero characteristic case maps ringChar F = 0 to extended natural top. A nonzero field characteristic is prime and maps to its finite value.",
+      "dependencies": "Mathlib ringChar supplies the field characteristic. The extended natural number type supplies top and the embedding of natural numbers.",
+      "hypotheses": "The field structure ensures the characteristic is zero or prime. The comparison in the next clause uses the value of this definition.",
+      "nonvacuity": "The pinned rational instance realizes the top branch, and prime fields realize the finite branch of the characteristic definition.",
+      "quantifiers": "The characteristic convention applies to each field quantified in the target and supplies the same p(F) in the hypothesis and the conclusion.",
+      "scope_and_credit": "The two cases follow the convention explicitly stated by Sun in Conjecture 4.9. The definition is for the field formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with n + 1 fails the strict comparison. The finite quantity n + 1 is strictly below top in characteristic zero.",
+      "clause": "strict-characteristic-threshold",
+      "conclusion": "The lower bound is asserted under this same strict cutoff, with the characteristic subsequently entering the minimum.",
+      "definitions": "Both sides are extended natural numbers. The finite natural n is cast before adding one, and p(F) uses the fixed characteristic convention.",
+      "dependencies": "The Mathlib extended natural order implements the comparison on finite casts and top, with no additional imported hypothesis.",
+      "hypotheses": "The strict greater-than in the source is exactly the strict less-than in Lean with the operands exchanged.",
+      "nonvacuity": "In the fixed rational example, the cutoff compares the finite number three with top, so the hypothesis holds.",
+      "quantifiers": "For each field and positive n, the same characteristic comparison governs every subsequent choice of the finite set A.",
+      "scope_and_credit": "This is the strict characteristic condition in the first line of Sun’s Conjecture 4.9. It appears in the pinned upstream claim as well.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n = 3 the smallest permitted cardinality is four. For other positive n, cardinality exactly n is permitted.",
+      "clause": "finite-set-and-size",
+      "conclusion": "Every A meeting this size condition is subject to the lower bound for its own weighted sumset.",
+      "definitions": "Finset F represents finite subsets of F, and A.card is their cardinality. The indicator is one exactly when n is three.",
+      "dependencies": "Mathlib Finset and its cardinality supply the finite-set model. The special case is a decidable equality test on naturals.",
+      "hypotheses": "The source requires at least n members, with an extra member when n is three. The Lean inequality expresses both conditions.",
+      "nonvacuity": "The rational witness has three members at n = 2, where the indicator vanishes and the minimum size is two.",
+      "quantifiers": "The universal finite-set binder ranges over every A in the chosen F after fixing n and the characteristic hypothesis.",
+      "scope_and_credit": "The exception and the universal choice of A are explicit in Sun’s text immediately before equation (4.8).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the only weight is one and the image consists of A. At n = 3 the extra member condition is enforced by the target binder.",
+      "clause": "weighted-distinct-sumset",
+      "conclusion": "The image collects the possible weighted sum values in F. Its cardinality counts each resulting value once even when distinct tuples yield it.",
+      "definitions": "Injectivity expresses pairwise distinct entries. The zero-based index is increased by one for the field coefficient, giving weights 1 through n.",
+      "dependencies": "Mathlib finite embeddings, Finset.image, finite sums and field natural casts implement the ordered selections and their values.",
+      "hypotheses": "The selected values have the subtype A, so each entry lies in A. The source size condition supplies enough distinct members for a selection.",
+      "nonvacuity": "The cardinality hypothesis implies n ≤ A.card, so there are injective selections. The rational example has two-position selections.",
+      "quantifiers": "The finite image ranges over all ordered tuples from A with pairwise distinct entries, through the universe of embeddings Fin n ↪ A.",
+      "scope_and_credit": "The weighted sumset follows equation (4.8) in Sun’s conjecture. Collisions among these values occur in TrureTuring’s recorded counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = n the first summand vanishes. At n = 1 the second summand is zero, and the entire numerical expression is m.",
+      "clause": "numerical-bound",
+      "conclusion": "The expression supplies the second argument of the minimum in equation (4.9) and is lifted to the extended natural numbers.",
+      "definitions": "The value is (m−n) times n(n+1)/2, plus n(n²−1)/6, plus one. The integer divisions are exact since the respective products contain two and three consecutive factors.",
+      "dependencies": "Natural addition, subtraction, multiplication, exponentiation and division suffice. Exact divisibility follows from the displayed consecutive factors.",
+      "hypotheses": "The size assumption gives m ≥ n and positivity gives n² ≥ 1. Both natural subtractions therefore agree with the source arithmetic.",
+      "nonvacuity": "The upstream counterexample evaluates this expression at m = 3 and n = 2 and records its value as five.",
+      "quantifiers": "The term is evaluated at m = A.card for every admissible A and the same positive n used in the sumset.",
+      "scope_and_credit": "The complete finite numerical expression is the second branch of Sun’s proposed minimum in equation (4.9).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum reduces to the finite numerical term when p(F) is top, and caps that term at p(F) when the characteristic is a finite prime.",
+      "clause": "cardinality-lower-bound",
+      "conclusion": "Equation (4.9) writes |S(A)| greater than or equal to the minimum. Lean places that same minimum on the left of less than or equal.",
+      "definitions": "Both the numerical lower bound and the cardinality of the weighted sumset are lifted from naturals to the same extended natural order as p(F).",
+      "dependencies": "Finset.card counts the distinct values and ENat min and order compare them with the characteristic cap. The solution invokes the pinned theorem.",
+      "hypotheses": "The inequality is reached only after the positivity, strict characteristic threshold and finite-set size premises have been supplied.",
+      "nonvacuity": "The pinned result specializes the bound to the admissible rational instance and obtains the false comparison five less than or equal to four.",
+      "quantifiers": "For every field, positive integer and finite subset meeting the preceding conditions, this is the single asserted inequality.",
+      "scope_and_credit": "Sun states the positive lower bound as Conjecture 4.9. The cited TrureTuring result concludes the negation of the full matching proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "22d426b274685b86ae39fa9f20e4eaf65af6d0f817ac691df0febe56246bab73",
+  "repository": "lean4human/L4H-20261209-180034-1C22-SunWeightedDistinctSums",
+  "reviewer_operation": "site-review-fV5eyRZmetKtCpvQt6SU2ZLHz0wieQfIpxrJTTgWxfg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchored clauses cover all parts of Sun’s Conjecture 4.9 in the fixed preprint on page 18. They match the quantified field and positive index, both characteristic cases and the strict cutoff, the universal finite subset with its size exception, the ordered distinct selections of (4.8), and the exact numerical expression and minimum inequality of (4.9). The manuscript and Lean preserve the source assertion. Sun’s finite additive group question appears separately in Remark 4.9. The pinned TrureTuring result settles the full field assertion in the negative.",
+  "source_digest": "09f6f72b8fc950ba0ec9a073cd4a5e733288b31d3bf82579b4dddb568e3b7086",
+  "target_id": "proposition"
+}
