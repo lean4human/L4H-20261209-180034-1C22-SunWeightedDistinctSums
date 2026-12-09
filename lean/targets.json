@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180034-1C22-SunWeightedDistinctSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive integer and let $F$ be a field. Set $p(F)=+\\infty$ if $F$ has characteristic zero and $p(F)=p$ if $F$ has prime characteristic $p$. Assume $p(F)>n+1$. Let $\\delta_{n,3}$ equal $1$ when $n=3$ and $0$ otherwise. For any finite subset $A\\subseteq F$ with $|A|\\ge n+\\delta_{n,3}$, define\n$$\nS(A)=\\left\\{\\sum_{k=1}^{n} k a_k \\;\\middle|\\; a_1,\\ldots,a_n\\in A \\text{ are pairwise distinct}\\right\\}.\n$$\n\nDoes\n$$\n|S(A)|\\ge \\min\\left\\{p(F),\\ (|A|-n)\\frac{n(n+1)}{2}+\\frac{n(n^2-1)}{6}+1\\right\\}\n$$\nhold for every such $n$, $F$, and $A$?",
+          "title": "Sun’s Conjecture 4.9 on the weighted distinct-sum bound",
+          "value": "For $A=\\{1,\\ldots,n\\}$ in characteristic zero, these sums are dot products of permutations with $(1,\\ldots,n)$. The conjecture extends this counting problem to larger finite sets and to fields of positive characteristic."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正整数，$F$ 为域。若 $F$ 的特征为零，令 $p(F)=+\\infty$。若 $F$ 的特征为素数 $p$，令 $p(F)=p$。假设 $p(F)>n+1$。当 $n=3$ 时令 $\\delta_{n,3}=1$，其余情形令 $\\delta_{n,3}=0$。对任意满足 $|A|\\ge n+\\delta_{n,3}$ 的有限子集 $A\\subseteq F$，定义\n$$\nS(A)=\\left\\{\\sum_{k=1}^{n} k a_k \\;\\middle|\\; a_1,\\ldots,a_n\\in A,\\ a_i\\ne a_j\\ (1\\le i<j\\le n)\\right\\}.\n$$\n\n对所有满足上述条件的 $n$、$F$ 和 $A$，是否恒有\n$$\n|S(A)|\\ge \\min\\left\\{p(F),\\ (|A|-n)\\frac{n(n+1)}{2}+\\frac{n(n^2-1)}{6}+1\\right\\}\n$$\n？",
+          "title": "苏志伟关于互异元素加权和集下界的猜想 4.9",
+          "value": "在特征零的域上取 $A=\\{1,\\ldots,n\\}$，这些和就是排列与 $(1,\\ldots,n)$ 的点积。该猜想把这个计数问题推广到更大的有限集合以及正特征域。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 4, Conjecture 4.9, printed and PDF p. 18, equations (4.8) and (4.9) in arXiv:1811.10503v6.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun poses the conjecture in the cited paper. TrureTuring refutes its full field formulation using a rational-field counterexample in the cited Lean declaration.",
+        "revision": "dc64611ae651371d53b4024450928c23c1a461e8",
+        "sha256": "09f6f72b8fc950ba0ec9a073cd4a5e733288b31d3bf82579b4dddb568e3b7086"
+      },
+      "state": "preparing",
+      "target_digest": "b614c28fc613f3439667810388a51433ed8d1959b9cf629443af91852d0d8467"
+    }
+  }
 }
