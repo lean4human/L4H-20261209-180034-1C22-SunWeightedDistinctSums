@@ -24,6 +24,30 @@
           "value": "在特征零的域上取 $A=\\{1,\\ldots,n\\}$，这些和就是排列与 $(1,\\ldots,n)$ 的点积。该猜想把这个计数问题推广到更大的有限集合以及正特征域。"
         }
       },
+      "review": {
+        "boundary_cases": "Positivity starts at n = 1, and n = 3 imposes |A| at least four. Characteristic zero gives the extended natural top. Equality p(F) = n + 1 is excluded by the strict hypothesis. At |A| = n when admissible, the first term of the numerical bound vanishes.",
+        "correspondence": {
+          "conclusion": "The minimum of the extended characteristic and the proposed numerical bound is at most the cardinality of the weighted sumset. This is the source inequality in the equivalent left-to-right Lean order.",
+          "correspondence": "The frozen manuscript and target preserve the source quantifiers and the complete inequality. The positive proposition is wishpool_target_prop. The cited upstream theorem refutes its definitionally matching claim.",
+          "definitions": "The target represents p(F) by extended natural numbers and uses the image of all embeddings from Fin n into A to form the weighted sumset. The natural-number expression sunBound is exact under the source size and positivity hypotheses.",
+          "hypotheses": "The quantified field F and positive integer n obey p(F) > n + 1. The finite set A must have at least n elements and at least four elements when n = 3.",
+          "reviewer": "site-review-fV5eyRZmetKtCpvQt6SU2ZLHz0wieQfIpxrJTTgWxfg",
+          "scope": "This review covers the field conjecture and both numbered equations. The finite additive group extension is posed separately in Remark 4.9 and has its own source coordinate.",
+          "source_statement": "ArXiv:1811.10503v6, Section 4, printed and PDF page 18. Conjecture 4.9 defines S(A) in (4.8) and asserts its cardinality lower bound in (4.9)."
+        },
+        "dependencies": "The target uses Mathlib for field characteristic, extended naturals, finite embeddings and sums. The solution imports Target and the TrureTuring module at the fixed revision. Admission and proof verification are handled by the corresponding server and CI workflows.",
+        "domains": "The carrier is a Lean Type with Field and a decidable equality instance, available classically for any carrier in that universe. Natural numbers represent n and Finset represents finite subsets. The refutation uses the ordinary rational field in this universe and therefore also answers the paper’s unrestricted question.",
+        "evidence": {
+          "audit_sha256": "7f29457d46a7a21ff2f41f93f9f9f6df45b7a367d685b8c4c27747e463c2aff6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "22d426b274685b86ae39fa9f20e4eaf65af6d0f817ac691df0febe56246bab73"
+        },
+        "nonvacuity": "The fixed upstream record supplies the admissible instance of the rational field with n = 2 and A = {0,1,2}. The characteristic is infinite in the source convention, the required size is two, and embeddings into A exist.",
+        "preparer": "site-publication-dc64611ae651371d53b4024450928c23c1a461e8",
+        "reviewer": "site-review-fV5eyRZmetKtCpvQt6SU2ZLHz0wieQfIpxrJTTgWxfg",
+        "source_sha256": "09f6f72b8fc950ba0ec9a073cd4a5e733288b31d3bf82579b4dddb568e3b7086",
+        "target_digest": "b614c28fc613f3439667810388a51433ed8d1959b9cf629443af91852d0d8467"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "dc64611ae651371d53b4024450928c23c1a461e8",
         "sha256": "09f6f72b8fc950ba0ec9a073cd4a5e733288b31d3bf82579b4dddb568e3b7086"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b614c28fc613f3439667810388a51433ed8d1959b9cf629443af91852d0d8467"
     }
   }
